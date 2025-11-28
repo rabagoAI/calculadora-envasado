@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Envasado</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de Envasado</h1>
+            <p>Gestiona tus lotes de producción y calcula el producto disponible</p>
+        </header>
+
+        <div class="main-content">
+            <div class="product-info-section">
+                <h2>Información del Producto</h2>
+                <div class="form-group">
+                    <label for="productName">Nombre del Producto</label>
+                    <input type="text" id="productName" placeholder="Ej: Aceite Esencial de Lavanda">
+                </div>
+                <div class="form-group">
+                    <label for="batchNumber">Número de Lote</label>
+                    <input type="text" id="batchNumber" placeholder="Ej: LOTE-2024-001">
+                </div>
+            </div>
+
+            <div class="input-section">
+                <h2>Información del Lote</h2>
+                <div class="form-group">
+                    <label for="totalProduct">Total de Producto (Litros)</label>
+                    <input type="number" id="totalProduct" placeholder="Ej: 5000" step="1" min="1">
+                </div>
+                <button id="createBatch" class="btn-primary">Crear Lote</button>
+            </div>
+
+            <div class="batch-info">
+                <h2>Lote Actual</h2>
+                <div id="batchDetails" class="batch-details">
+                    <p>No hay lote creado</p>
+                </div>
+            </div>
+
+            <div class="packaging-section">
+                <h2>Registrar Envasado</h2>
+                <div class="form-group">
+                    <label for="format">Formato</label>
+                    <select id="format">
+                        <option value="1">1 Litro</option>
+                        <option value="0.15">150 ml</option>
+                        <option value="0.03">30 ml</option>
+                        <option value="5">5 Litros</option>
+                        <option value="25">25 Litros</option>
+                        <option value="custom">Personalizado</option>
+                    </select>
+                </div>
+                <div id="customFormat" class="form-group hidden">
+                    <label for="customSize">Tamaño Personalizado (Litros)</label>
+                    <input type="number" id="customSize" step="1" min="1" placeholder="Ej: 2">
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Cantidad de Envases</label>
+                    <input type="number" id="quantity" placeholder="Ej: 500" step="1" min="1">
+                </div>
+                <button id="addPackaging" class="btn-primary">Agregar Envasado</button>
+            </div>
+
+            <div class="packaging-list">
+                <h2>Envases Registrados</h2>
+                <div id="packagingRecords" class="records">
+                    <p>No hay envases registrados</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>Resumen</h2>
+            <div id="summaryContent" class="summary-content">
+                <p>No hay información disponible</p>
+            </div>
+            <div class="export-section">
+                <button id="exportExcel" class="btn-secondary">Exportar a Excel</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
